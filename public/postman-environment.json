@@ -1,0 +1,34 @@
+{
+    "name": "PKU",
+    "id": "601e9093-fd0d-4ad2-a1df-8ece16b37811",
+    "_postman_variable_scope": "environment",
+    "_postman_exported_at": "2025-07-14T16:23:15.172Z",
+    "_postman_exported_using": "Thunder Client",
+    "values": [
+        {
+            "key": "local",
+            "value": "http://localhost:5000/api",
+            "enabled": true
+        },
+        {
+            "key": "live",
+            "value": "https://api.invitrodiagnosticsolutions.com/api",
+            "enabled": true
+        },
+        {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODRmYmVlMTViMmRhYmE0NTRiMWE3MWYiLCJlbWFpbCI6InJhakBnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTEyMzQ1Njc4OTAiLCJoYXNoIjoiNGU0Y2ZkOTQxYyIsImlhdCI6MTc1MDA1NzkyMX0.chPC52bwZaYJhzHDDcJ9BeohOLQBS4NAYIRZMCmsed4",
+            "enabled": true
+        },
+        {
+            "key": "admin-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODYxNTljYjM2ZTUxOGZlOTY3NGY2ZjkiLCJlbWFpbCI6InRlc3RAZ21haWwuY29tIiwicGhvbmUiOiIrMTIzNDU2Nzg5MDIiLCJoYXNoIjoiNGU0Y2ZkOTQxYyIsImlhdCI6MTc1MjUwNzg5NX0.FZET_h1iki7hy0HE4CaB0xjwqrqBvCRa_LK6kwfAUdU",
+            "enabled": true
+        },
+        {
+            "key": "doctor-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODYzZTU3MTU5ZTkxNzY1MDE1MWEyNjIiLCJlbWFpbCI6ImpvaG5AZ21haWwuY29tIiwicGhvbmUiOiIrMTEyMzQ1Njc4OTAiLCJoYXNoIjoiNGQwYzk4Yjc4ZiIsImlhdCI6MTc1MjUwNzYxMX0.Xb86uUhUKysQLYLOdrjy9cfM6xpCpL_NCdm7KXQ3K98",
+            "enabled": true
+        }
+    ]
+}

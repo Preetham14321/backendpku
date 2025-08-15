@@ -1,0 +1,13 @@
+{
+  "workbench.colorCustomizations": {
+    "activityBar.background": "#442427",
+    "titleBar.activeBackground": "#603337",
+    "titleBar.activeForeground": "#FCF9F9"
+  },
+  "cSpell.words": [
+    "arrayof",
+    "mongoid",
+    "untill",
+    "µmol"
+  ]
+}

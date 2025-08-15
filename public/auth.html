@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>auth.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/*
+ * Visual Studio 2015 dark style
+ * Author: Nicolas LLOBERA <nllobera@gmail.com>
+ */
+
+.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 0.5em;
+  background: #1E1E1E;
+  color: #DCDCDC;
+}
+
+.hljs-keyword,
+.hljs-literal,
+.hljs-symbol,
+.hljs-name {
+  color: #569CD6;
+}
+.hljs-link {
+  color: #569CD6;
+  text-decoration: underline;
+}
+
+.hljs-built_in,
+.hljs-type {
+  color: #4EC9B0;
+}
+
+.hljs-number,
+.hljs-class {
+  color: #B8D7A3;
+}
+
+.hljs-string,
+.hljs-meta-string {
+  color: #D69D85;
+}
+
+.hljs-regexp,
+.hljs-template-tag {
+  color: #9A5334;
+}
+
+.hljs-subst,
+.hljs-function,
+.hljs-title,
+.hljs-params,
+.hljs-formula {
+  color: #DCDCDC;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #57A64A;
+  font-style: italic;
+}
+
+.hljs-doctag {
+  color: #608B4E;
+}
+
+.hljs-meta,
+.hljs-meta-keyword,
+.hljs-tag {
+  color: #9B9B9B;
+}
+
+.hljs-variable,
+.hljs-template-variable {
+  color: #BD63C5;
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-builtin-name {
+  color: #9CDCFE;
+}
+
+.hljs-section {
+  color: gold;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+/*.hljs-code {
+  font-family:'Monospace';
+}*/
+
+.hljs-bullet,
+.hljs-selector-tag,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo {
+  color: #D7BA7D;
+}
+
+.hljs-addition {
+  background-color: #144212;
+  display: inline-block;
+  width: 100%;
+}
+
+.hljs-deletion {
+  background-color: #600;
+  display: inline-block;
+  width: 100%;
+}
+
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<p><a href="/docs/index.html">Goto Home</a></p>
+<h1 id="%F0%9F%8C%8D-post-authlogin">🌍 POST <code>/auth/login</code></h1>
+<h2 id="description">Description</h2>
+<ul>
+<li>Returns token after login</li>
+<li><code>user</code> field can have <code>email</code> or <code>phone</code></li>
+<li>user's phone must be verified before login</li>
+</ul>
+<h2 id="request-body">Request Body</h2>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">user</span>: <span class="hljs-string">'raj@gmail.com'</span>
+  <span class="hljs-attr">password</span>: <span class="hljs-string">'123456'</span>
+}
+</div></code></pre>
+<h1 id="%F0%9F%8C%8D-post-authgoogle-login">🌍 POST <code>/auth/google-login</code></h1>
+<h2 id="description">Description</h2>
+<ul>
+<li>Use this api after doing google login on client side</li>
+<li>Returns <code>token</code> after doing google login</li>
+<li>Returns <code>decoded</code> in error cases also (as long as <code>googleToken</code> is valid)</li>
+<li>user's phone must be verified before doing google login</li>
+<li>If user entry doesn't exist in database, then it returns 404 status with <code>decoded</code> field, in this case registration is required from the <code>decoded</code> data</li>
+</ul>
+<h2 id="request-body">Request Body</h2>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"googleToken"</span>: <span class="hljs-string">"eyJhbGciOiJSUzI1NiIsImtpZCI6ImYxMDMzODYwNzE2ZTNhMmFhYjM4MGYwMGRiZTM5YTcxMTQ4NDZiYTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiI3NDc1NTA2ODMxNDAtMmp1aGU1dGI0dmNicHFoZ252ZWs2cGk3OTVwM2txbnQuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJhdWQiOiI3NDc1NTA2ODMxNDAtMmp1aGU1dGI0dmNicHFoZ252ZWs2cGk3OTVwM2txbnQuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJzdWIiOiIxMTA5OTAyNDcwMjE0MTkxNjc3OTgiLCJlbWFpbCI6InJpdHVyYWpzaGFrdGlAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5iZiI6MTc1MjMyNzM3NCwibmFtZSI6IlJpdHVyYWogU2hha3RpIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xnQTltdjZvX0o2UUhDdGstQVV6eGZSUWtZQkxKTXdjYWNLdGxZNHFhZk9LbXpOX2NaPXM5Ni1jIiwiZ2l2ZW5fbmFtZSI6IlJpdHVyYWoiLCJmYW1pbHlfbmFtZSI6IlNoYWt0aSIsImlhdCI6MTc1MjMyNzY3NCwiZXhwIjoxNzUyMzMxMjc0LCJqdGkiOiIxNmYwOGExMDNjZDIyMjE4NGFmZjkwMzQxM2M2NGQyNWNmNTlkM2U3In0.llQASayvy4-8ambol_OUB5voRy7cxYimGpLAtxIZ1SmgCW51Tnd9ChQXvNRG1_3gOKq3e5qRxo0BLU26yn2m7w_-7HXn-eJE_YP1cy3rdssggbBmVEWeIOhaAh2BU0Ln0xStKYI7NGOv9MI-2W_JqvVe6lsWhyfxbjepkaYzwZRiQpwz71UgS8biGd-hSaKFgxf0oYtTs_RjLac-2srq4bYpzta700t6xuIUrHAkrMCEHqqkQPpXRJ1StxRh11VMqnbFBkAjVLwNSmQqUXBWbT25JR3lLPXqNAeNY4-3LErR7ftboWwj5smYrvzYNLfXgvXz0V6zhFpx_ADCUYLnRg"</span>,
+  <span class="hljs-attr">"googleClientId"</span>: <span class="hljs-string">"747550683140-2juhe5tb4vcbpqhgnvek6pi795p3kqnt.apps.googleusercontent.com"</span>
+}
+</div></code></pre>
+<h2 id="response-body">Response Body</h2>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"token"</span>: <span class="hljs-string">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODcyNjY0MjVmNTc3Y2ZkNWYzNzdkNDgiLCJlbWFpbCI6InJpdHVyYWpzaGFrdGlAZ21haWwuY29tIiwicGhvbmUiOiIrOTExMjQ1NTY3ODkwIiwiaGFzaCI6IjRlNGNmZDk0MWMiLCJpYXQiOjE3NTIzMjc3NDl9.njOh7CKmJg9aSpbmGAqkIyC935SeXds8uOKyauBQJ3w"</span>,
+  <span class="hljs-attr">"decoded"</span>: {
+    <span class="hljs-attr">"iss"</span>: <span class="hljs-string">"https://accounts.google.com"</span>,
+    <span class="hljs-attr">"azp"</span>: <span class="hljs-string">"747550683140-2juhe5tb4vcbpqhgnvek6pi795p3kqnt.apps.googleusercontent.com"</span>,
+    <span class="hljs-attr">"aud"</span>: <span class="hljs-string">"747550683140-2juhe5tb4vcbpqhgnvek6pi795p3kqnt.apps.googleusercontent.com"</span>,
+    <span class="hljs-attr">"sub"</span>: <span class="hljs-string">"110990247021419178345"</span>,
+    <span class="hljs-attr">"email"</span>: <span class="hljs-string">"riturajshakti@gmail.com"</span>,
+    <span class="hljs-attr">"email_verified"</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">"nbf"</span>: <span class="hljs-number">1752327374</span>,
+    <span class="hljs-attr">"name"</span>: <span class="hljs-string">"Rituraj Shakti"</span>,
+    <span class="hljs-attr">"picture"</span>: <span class="hljs-string">"https://lh3.googleusercontent.com/a/ACg8ocLgA9mv6o_J6QHCtk-AUzxfRQkYBLJMwcacKtlY4qafOKmzN_cZ=s96-c"</span>,
+    <span class="hljs-attr">"given_name"</span>: <span class="hljs-string">"Rituraj"</span>,
+    <span class="hljs-attr">"family_name"</span>: <span class="hljs-string">"Shakti"</span>,
+    <span class="hljs-attr">"iat"</span>: <span class="hljs-number">1752327674</span>,
+    <span class="hljs-attr">"exp"</span>: <span class="hljs-number">1752331274</span>,
+    <span class="hljs-attr">"jti"</span>: <span class="hljs-string">"16f08a103cd222184aff903413c64d25cf59d3e7"</span>
+  }
+}
+</div></code></pre>
+<h1 id="%F0%9F%8C%8D-post-authregister">🌍 POST <code>/auth/register</code></h1>
+<h2 id="description">Description</h2>
+<ul>
+<li>Register a new user</li>
+<li>Sends the OTP to his phone</li>
+</ul>
+<h2 id="request-body">Request Body</h2>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">name</span>: <span class="hljs-string">'Raj Kumar'</span>,
+  <span class="hljs-attr">email</span>: <span class="hljs-string">'raj@gmail.com'</span>,
+  <span class="hljs-attr">phone</span>: <span class="hljs-string">'+911234567890'</span>,
+  <span class="hljs-attr">password</span>: <span class="hljs-string">'123456'</span>
+}
+</div></code></pre>
+<h1 id="%F0%9F%8C%8D-post-authverify-phone">🌍 POST <code>/auth/verify-phone</code></h1>
+<h2 id="description">Description</h2>
+<ul>
+<li>Verify the users phone after registration</li>
+<li><code>user</code> field can have <code>email</code> or <code>phone</code></li>
+<li>Returns the login token also, if phone is verified successfully</li>
+</ul>
+<h2 id="request-body">Request Body</h2>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">user</span>: <span class="hljs-string">'raj@gmail.com'</span>,
+  <span class="hljs-attr">otp</span>: <span class="hljs-string">'1234'</span>
+}
+</div></code></pre>
+<h2 id="response-body">Response Body</h2>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">message</span>: <span class="hljs-string">'phone verified successfully'</span>,
+  <span class="hljs-attr">token</span>: <span class="hljs-string">'883h48h88f48gf84m3x934x.3x448x33n3x8n3xmmz.8xzbc4b38438n309m'</span>
+}
+</div></code></pre>
+<h1 id="%F0%9F%8C%8D-post-authsend-phone-otp">🌍 POST <code>/auth/send-phone-otp</code></h1>
+<h2 id="description">Description</h2>
+<ul>
+<li>Sends the OTP to users phone</li>
+<li><code>user</code> field can have <code>email</code> or <code>phone</code></li>
+</ul>
+<h2 id="request-body">Request Body</h2>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">user</span>: <span class="hljs-string">'raj@gmail.com'</span>
+}
+</div></code></pre>
+<h1 id="%F0%9F%8C%8D-post-authcheck-reset-otp">🌍 POST <code>/auth/check-reset-otp</code></h1>
+<h2 id="description">Description</h2>
+<ul>
+<li>Checks if the OTP is valid</li>
+<li>Used while doing password reset, when forget password</li>
+<li><code>user</code> field can have <code>email</code> or <code>phone</code></li>
+</ul>
+<h2 id="request-body">Request Body</h2>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">user</span>: <span class="hljs-string">'raj@gmail.com'</span>,
+  <span class="hljs-attr">otp</span>: <span class="hljs-string">'1234'</span>
+}
+</div></code></pre>
+<h1 id="%F0%9F%8C%8D-post-authreset-password-otp">🌍 POST <code>/auth/reset-password-otp</code></h1>
+<h2 id="description">Description</h2>
+<ul>
+<li>Resets the password</li>
+<li>Used while doing password reset, when forget password</li>
+<li><code>user</code> field can have <code>email</code> or <code>phone</code></li>
+</ul>
+<h2 id="request-body">Request Body</h2>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">user</span>: <span class="hljs-string">'raj@gmail.com'</span>,
+  <span class="hljs-attr">otp</span>: <span class="hljs-string">'1234'</span>,
+  <span class="hljs-attr">password</span>: <span class="hljs-string">'123456'</span>
+}
+</div></code></pre>
+<p><a href="/docs/index.html">Goto Home</a></p>
+
+</body>
+</html>

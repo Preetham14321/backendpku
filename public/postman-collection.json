@@ -1,0 +1,947 @@
+{
+    "info": {
+        "_postman_id": "eba93747-ab9b-474b-9f67-718cada64674",
+        "name": "PKU",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "description": ""
+    },
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "/login",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/auth/login",
+                            "path": [
+                                "auth",
+                                "login"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"user\": \"raj@gmail.com\",\n  \"password\": \"123456\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "/register",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/auth/register",
+                            "path": [
+                                "auth",
+                                "register"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"name\": \"Raj Kumar\",\n  \"email\": \"raj@gmail.com\",\n  \"phone\": \"+911234567890\",\n  \"password\": \"123456\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "/verify-phone",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/auth/verify-phone",
+                            "path": [
+                                "auth",
+                                "verify-phone"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"user\": \"raj@gmail.com\",\n  \"otp\": \"1234\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "/send-phone-otp",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/auth/send-phone-otp",
+                            "path": [
+                                "auth",
+                                "send-phone-otp"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"user\": \"raj@gmail.com\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "/check-reset-otp",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/auth/check-reset-otp",
+                            "path": [
+                                "auth",
+                                "check-reset-otp"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"user\": \"raj@gmail.com\",\n  \"otp\": \"1234\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "/reset-password-otp",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/auth/reset-password-otp",
+                            "path": [
+                                "auth",
+                                "reset-password-otp"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"user\": \"raj@gmail.com\",\n  \"otp\": \"1234\",\n  \"password\": \"123456\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "/google-login",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/auth/google-login",
+                            "path": [
+                                "auth",
+                                "google-login"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"googleToken\": \"eyJhbGciOiJSUzI1NiIsImtpZCI6ImYxMDMzODYwNzE2ZTNhMmFhYjM4MGYwMGRiZTM5YTcxMTQ4NDZiYTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiI3NDc1NTA2ODMxNDAtMmp1aGU1dGI0dmNicHFoZ252ZWs2cGk3OTVwM2txbnQuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJhdWQiOiI3NDc1NTA2ODMxNDAtMmp1aGU1dGI0dmNicHFoZ252ZWs2cGk3OTVwM2txbnQuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJzdWIiOiIxMTA5OTAyNDcwMjE0MTkxNjc3OTgiLCJlbWFpbCI6InJpdHVyYWpzaGFrdGlAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5iZiI6MTc1MjMyNzM3NCwibmFtZSI6IlJpdHVyYWogU2hha3RpIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xnQTltdjZvX0o2UUhDdGstQVV6eGZSUWtZQkxKTXdjYWNLdGxZNHFhZk9LbXpOX2NaPXM5Ni1jIiwiZ2l2ZW5fbmFtZSI6IlJpdHVyYWoiLCJmYW1pbHlfbmFtZSI6IlNoYWt0aSIsImlhdCI6MTc1MjMyNzY3NCwiZXhwIjoxNzUyMzMxMjc0LCJqdGkiOiIxNmYwOGExMDNjZDIyMjE4NGFmZjkwMzQxM2M2NGQyNWNmNTlkM2U3In0.llQASayvy4-8ambol_OUB5voRy7cxYimGpLAtxIZ1SmgCW51Tnd9ChQXvNRG1_3gOKq3e5qRxo0BLU26yn2m7w_-7HXn-eJE_YP1cy3rdssggbBmVEWeIOhaAh2BU0Ln0xStKYI7NGOv9MI-2W_JqvVe6lsWhyfxbjepkaYzwZRiQpwz71UgS8biGd-hSaKFgxf0oYtTs_RjLac-2srq4bYpzta700t6xuIUrHAkrMCEHqqkQPpXRJ1StxRh11VMqnbFBkAjVLwNSmQqUXBWbT25JR3lLPXqNAeNY4-3LErR7ftboWwj5smYrvzYNLfXgvXz0V6zhFpx_ADCUYLnRg\",\n  \"googleClientId\": \"747550683140-2juhe5tb4vcbpqhgnvek6pi795p3kqnt.apps.googleusercontent.com\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "User",
+            "item": [
+                {
+                    "name": "/",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{local}}/users",
+                            "path": [
+                                "users"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{local}}/users",
+                            "path": [
+                                "users"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"_password\": \"123456\",\n  \"_oldPassword\": \"123456\",\n  \"_email\": \"john.doe@gmail.com\",\n  \"forOthers\": false,\n  \"diagnosed\": \"At birth\",\n  \"age\": \"18 - 24\",\n  \"medications\": [\n    \"Kuvan\",\n    \"Others\"\n  ],\n  \"reminder\": \"daily\",\n  \"notifications\": [\"email\", \"phone\", \"push\"],\n  \"targetPheRange\": [120, 600],\n  \"targetPheRangeUnit\": \"µmol/L\",\n  \"_interests\": [\n    \"COPD\",\n    \"Diabetes\",\n    \"Anxiety/Depression\",\n    \"Heart Disease\"\n  ],\n  \"_problems\": [\n    \"Unsure about where to start\",\n    \"Too many responsibilities\",\n    \"Lack of motivation\",\n    \"Health or Physical limitations\",\n    \"Unsure of what works for me\",\n    \"Not enough support from others\",\n    \"Forgetfulness\",\n    \"Access to healthcare\",\n    \"Limited resources\"\n  ],\n  \"_fcmToken\": \"eJjK1qK7hBc:APA91bG9B0QnWzZr_tQvYx4y-mBJKJ3eQKQp9-5L4gF6iXeL8cNQ8VvDp9v0K1oYtC3e3LkJsyEXd8QZtWxtMdL3VqN2yzpV7Rp4zLtGq7D1FYwZ9CIl9vGvYdZ0b6eTfR9DUhV7JYxw\",\n  \"deviceId\": \"287354623842\"\n}"
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "PheLevel",
+            "item": [
+                {
+                    "name": "/",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/phe-levels",
+                            "path": [
+                                "phe-levels"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"phe\": 100,\n  \"mood\": \"very-happy\"\n}"
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/stats",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{live}}/phe-levels/stats",
+                            "path": [
+                                "phe-levels",
+                                "stats"
+                            ],
+                            "host": [
+                                "{{live}}"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/vitals",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{live}}/phe-levels/vitals?period=year",
+                            "query": [
+                                {
+                                    "key": "period",
+                                    "value": "year"
+                                }
+                            ],
+                            "variable": [],
+                            "path": [
+                                "phe-levels",
+                                "vitals"
+                            ],
+                            "host": [
+                                "{{live}}"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/:deviceId",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/phe-levels/287354623842",
+                            "path": [
+                                "phe-levels",
+                                "287354623842"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"phe\": 107,\n  \"mood\": \"very-happy\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin Auth",
+            "item": [
+                {
+                    "name": "/login",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/admin/auth/login",
+                            "path": [
+                                "admin",
+                                "auth",
+                                "login"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"email\": \"test@gmail.com\",\n  \"password\": \"123456\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "/verify-email",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/admin/auth/verify-email",
+                            "path": [
+                                "admin",
+                                "auth",
+                                "verify-email"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"email\": \"test@gmail.com\",\n  \"otp\": \"1234\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "/send-email-otp",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/admin/auth/send-email-otp",
+                            "path": [
+                                "admin",
+                                "auth",
+                                "send-email-otp"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"email\": \"test@gmail.com\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "/check-reset-otp",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/admin/auth/check-reset-otp",
+                            "path": [
+                                "admin",
+                                "auth",
+                                "check-reset-otp"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"email\": \"test@gmail.com\",\n  \"otp\": \"1234\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "/reset-password-otp",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/admin/auth/reset-password-otp",
+                            "path": [
+                                "admin",
+                                "auth",
+                                "reset-password-otp"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"email\": \"test@gmail.com\",\n  \"otp\": \"1234\",\n  \"password\": \"123\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "/google-login",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/admin/auth/google-login",
+                            "path": [
+                                "admin",
+                                "auth",
+                                "google-login"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"googleToken\": \"eyJhbGciOiJSUzI1NiIsImtpZCI6ImYxMDMzODYwNzE2ZTNhMmFhYjM4MGYwMGRiZTM5YTcxMTQ4NDZiYTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiI3NDc1NTA2ODMxNDAtMmp1aGU1dGI0dmNicHFoZ252ZWs2cGk3OTVwM2txbnQuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJhdWQiOiI3NDc1NTA2ODMxNDAtMmp1aGU1dGI0dmNicHFoZ252ZWs2cGk3OTVwM2txbnQuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJzdWIiOiIxMTA5OTAyNDcwMjE0MTkxNjc3OTgiLCJlbWFpbCI6InJpdHVyYWpzaGFrdGlAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5iZiI6MTc1MjM0MDQwOCwibmFtZSI6IlJpdHVyYWogU2hha3RpIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xnQTltdjZvX0o2UUhDdGstQVV6eGZSUWtZQkxKTXdjYWNLdGxZNHFhZk9LbXpOX2NaPXM5Ni1jIiwiZ2l2ZW5fbmFtZSI6IlJpdHVyYWoiLCJmYW1pbHlfbmFtZSI6IlNoYWt0aSIsImlhdCI6MTc1MjM0MDcwOCwiZXhwIjoxNzUyMzQ0MzA4LCJqdGkiOiJiZjlhMzk4OWU3MDgwODg0ZmI0NjdmNjE3NGEwMmY3NjE5ZjExNzM3In0.Ik4eBzJamN_u1zJv-DtejlJXvbh8UK01f3UNoeNg6REVMh4ErveTOzXhUUECB6cqsa9mpbDGxbHCAcPuj4hzmGKQW208YU_bdKE-Ap8X5lAEaANfIx4JGA9aTELLbCx7p51RvHKeg4k26-Wo2TtCaIQ_0-RRVsVu1ACWGAv87jyBekGCWCE5J6tZzMFAxXVGh9meFUnvfvwoqWanTptWnafBV7qrtjaQtHjUQRFQo4dLKrZKdSMN5SoEp6A-yjZgzJlQxjpMiS3A38u-1_tvBaCAvCGrNJ647x9ZIr3_yPQ_D-e2sN1JW9SMLmllvyKmAV0CEYZfmpvVYqX-vGiPcw\",\n  \"googleClientId\": \"747550683140-2juhe5tb4vcbpqhgnvek6pi795p3kqnt.apps.googleusercontent.com\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin",
+            "item": [
+                {
+                    "name": "/",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{local}}/admin",
+                            "path": [
+                                "admin"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{admin-token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{local}}/admin",
+                            "path": [
+                                "admin"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"_password\": \"123\",\n  \"_oldPassword\": \"123\",\n  \"_name\": \"Test Admin\",\n  \"practitionerDetails\": {\n    \"size\": \"medium\",\n    \"country\": \"US\",\n    \"actions\": [\"research\", \"patient-management\"],\n    \"specialty\": \"Any Specialty\"\n  }\n}"
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{admin-token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/doctors",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{local}}/admin/doctors?limit=10&page=1",
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "",
+                                    "disabled": true
+                                }
+                            ],
+                            "variable": [],
+                            "path": [
+                                "admin",
+                                "doctors"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{admin-token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin PheLevel",
+            "item": [
+                {
+                    "name": "/stats",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{local}}/admin/phe-levels/stats",
+                            "path": [
+                                "admin",
+                                "phe-levels",
+                                "stats"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{doctor-token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/tests/:userId",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{local}}/admin/phe-levels/tests/684fbee15b2daba454b1a71f?limit=10&page=1",
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                }
+                            ],
+                            "variable": [],
+                            "path": [
+                                "admin",
+                                "phe-levels",
+                                "tests",
+                                "684fbee15b2daba454b1a71f"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{admin-token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin Users",
+            "item": [
+                {
+                    "name": "/",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{local}}/admin/users?limit=10&page=1",
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                }
+                            ],
+                            "variable": [],
+                            "path": [
+                                "admin",
+                                "users"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{admin-token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/:patientId",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{local}}/admin/users/684fbee15b2daba454b1a71f",
+                            "path": [
+                                "admin",
+                                "users",
+                                "684fbee15b2daba454b1a71f"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"doctor\": \"6863e57159e917650151a262\"\n}"
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{admin-token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/export-csv",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{local}}/admin/users/export-csv",
+                            "path": [
+                                "admin",
+                                "users",
+                                "export-csv"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{admin-token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin Invites",
+            "item": [
+                {
+                    "name": "/",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{local}}/admin/invites?limit=10&page=1",
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                }
+                            ],
+                            "variable": [],
+                            "path": [
+                                "admin",
+                                "invites"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{admin-token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/admin/invites",
+                            "path": [
+                                "admin",
+                                "invites"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"invites\": [\n    {\n      \"email\": \"raj2@gmail.com\",\n      \"role\": \"doctor\"\n    },\n    {\n      \"email\": \"testing@example.com\",\n      \"role\": \"admin\"\n    }\n  ]\n}"
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{admin-token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/verify",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{local}}/admin/invites/verify?hash=ea747e00c62bad51a53e843afd098c9f8cafd741c4db6744f8575538b44b04993dc072864081c1af44712f0c7a53a93b885bab50f4afd58f40ba7bcf45d33a79",
+                            "query": [
+                                {
+                                    "key": "hash",
+                                    "value": "ea747e00c62bad51a53e843afd098c9f8cafd741c4db6744f8575538b44b04993dc072864081c1af44712f0c7a53a93b885bab50f4afd58f40ba7bcf45d33a79"
+                                }
+                            ],
+                            "variable": [],
+                            "path": [
+                                "admin",
+                                "invites",
+                                "verify"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "/register",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{local}}/admin/invites/register",
+                            "path": [
+                                "admin",
+                                "invites",
+                                "register"
+                            ],
+                            "host": [
+                                "{{local}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"name\": \"Rituraj Shakti\",\n  \"phone\": \"+919955580632\",\n  \"password\": \"123\",\n  \"hash\": \"5e6208fd9e81f974ed3a4bce64058d8cab88b54b15805bc8e092da8a1ec6375e6351c4f2793981d2296b4154737a96c67a14f911a87cf0082d376cd7a022ec9e\"\n}"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

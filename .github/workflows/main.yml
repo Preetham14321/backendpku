@@ -1,0 +1,58 @@
+name: 🚀 Deploy to EC2 with prod environment
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥  Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: 🔐  Setting up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{secrets.SSH_PRIVATE_KEY}}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H 16.171.116.170 >> ~/.ssh/known_hosts
+
+      - name: 🧹  Deleting previous files
+        run: ssh ubuntu@16.171.116.170 'rm -rf ~/pku/prod-backend/backend/*'
+
+      - name: 📤  Copying new files
+        run: scp -r * ubuntu@16.171.116.170:~/pku/prod-backend/backend
+
+      - name: 🔒  Copying sensitive files
+        run: |
+          ssh -i ~/.ssh/id_rsa ubuntu@16.171.116.170 '
+            cd pku/prod-backend &&
+            cp .env backend
+          '
+
+      - name: 📦  Installing dependencies
+        run: |
+          ssh -i ~/.ssh/id_rsa ubuntu@16.171.116.170 '
+            cd pku/prod-backend/backend &&
+            bun i
+          '
+
+      - name: 🔨  Building the app
+        run: |
+          ssh -i ~/.ssh/id_rsa ubuntu@16.171.116.170 '
+            cd pku/prod-backend/backend &&
+            bun run build
+          '
+
+      - name: 🔁  Restarting the server
+        run: ssh -i ~/.ssh/id_rsa ubuntu@16.171.116.170 'pm2 restart prod-pku-5000'
+
+      - name: 🧹  Removing unnecessary files
+        run: |
+          ssh -i ~/.ssh/id_rsa ubuntu@16.171.116.170 '
+            cd pku/prod-backend/backend &&
+            rm -rf .github src docs server.ts
+          '
